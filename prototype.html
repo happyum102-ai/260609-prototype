@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>260609 Prototype</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #ffffff;
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── Header ── */
+    .header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 90px;
+      padding: 20px;
+      z-index: 100;
+      border-bottom: 1px solid rgba(0,0,0,0.05);
+    }
+
+    .logo {
+      background: #ffcaca;
+      width: 170px;
+      height: 53px;
+      flex-shrink: 0;
+      border-radius: 2px;
+    }
+
+    .gnb-nav {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .gnb-item {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 37px;
+      padding: 0 34px;
+      cursor: pointer;
+      text-decoration: none;
+      color: #000000;
+      font-size: 20px;
+      font-weight: 400;
+      white-space: nowrap;
+      transition: opacity 0.2s;
+    }
+
+    .gnb-item:hover {
+      opacity: 0.6;
+    }
+
+    .gnb-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .gnb-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 37px;
+      height: 37px;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+
+    .gnb-icon:hover {
+      opacity: 0.6;
+    }
+
+    .gnb-icon img {
+      width: 37px;
+      height: 37px;
+      object-fit: contain;
+    }
+
+    /* ── Login Button States ── */
+    .btn-login {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      height: 37px;
+      padding: 0 34px;
+      background: #000000;
+      color: #ffffff;
+      font-size: 20px;
+      font-weight: 400;
+      cursor: pointer;
+      border: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background 0.15s, box-shadow 0.15s, color 0.15s, opacity 0.15s;
+      font-family: 'Inter', sans-serif;
+      user-select: none;
+    }
+
+    .btn-login .btn-icon {
+      width: 20px;
+      height: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .btn-login .btn-icon img {
+      width: 20px;
+      height: 20px;
+      object-fit: contain;
+      pointer-events: none;
+    }
+
+    /* Hover: blue glow */
+    .btn-login:hover:not(:active):not(.selected):not(:disabled) {
+      background: #000000;
+      box-shadow: 0px 0px 10px 0px rgba(0, 26, 255, 0.5);
+    }
+
+    /* Pressed / Active: text turns grey */
+    .btn-login:active:not(.selected):not(:disabled) {
+      background: #000000;
+      color: #6c6c6c;
+      box-shadow: none;
+    }
+
+    /* Selected: purple background */
+    .btn-login.selected {
+      background: #3e1cff;
+      color: #ffffff;
+      box-shadow: none;
+    }
+
+    .btn-login.selected:hover {
+      background: #3e1cff;
+      box-shadow: 0px 0px 10px 0px rgba(0, 26, 255, 0.5);
+    }
+
+    /* Disabled */
+    .btn-login:disabled {
+      background: #000000;
+      color: #ffffff;
+      opacity: 0.4;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    /* ── Image List ── */
+    .image-list-wrapper {
+      padding-top: 93px; /* header height */
+      padding-left: 106px;
+    }
+
+    .image-list {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .img-card {
+      background: #ffc0c0;
+      width: 371px;
+      height: 644px;
+      overflow: hidden;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .img-card img {
+      position: absolute;
+      object-fit: cover;
+    }
+
+    .img-card-1 img {
+      width: 636px;
+      height: 846px;
+      top: -49px;
+      left: -49px;
+    }
+
+    .img-card-2 img,
+    .img-card-3 img,
+    .img-card-4 img {
+      width: 559px;
+      height: 745px;
+    }
+
+    .img-card-2 img { top: -72px; left: -127px; }
+    .img-card-3 img { top: -72px; left: -116px; }
+    .img-card-4 img { top: -78px; left: -127px; }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="logo"></div>
+
+    <nav class="gnb-nav">
+      <a class="gnb-item" href="#">Home</a>
+      <a class="gnb-item" href="#">Shop</a>
+      <a class="gnb-item" href="#">Our story</a>
+      <a class="gnb-item" href="#">Blog</a>
+      <a class="gnb-item" href="#">Contact Us</a>
+    </nav>
+
+    <div class="gnb-actions">
+      <div class="gnb-icon">
+        <img src="http://localhost:3845/assets/a23546083f8167000b25bb4b90c3821f2b1bf1a6.png" alt="Search" />
+      </div>
+      <div class="gnb-icon">
+        <img src="http://localhost:3845/assets/ed2ace50b3f3756986ba9ba1532c55bbe267d163.png" alt="Wishlist" />
+      </div>
+      <div class="gnb-icon">
+        <img src="http://localhost:3845/assets/38e22b5c084dad236dae5e87cfd6d9f7272df558.png" alt="Cart" />
+      </div>
+      <button class="btn-login" id="btnLogin" onclick="this.classList.toggle('selected')">
+        <span class="btn-icon">
+          <img src="http://localhost:3845/assets/6e6bd7804efe3b9f0736004b06b74b3ebebefb88.png" alt="" />
+        </span>
+        Login
+      </button>
+    </div>
+  </header>
+
+  <!-- Image List -->
+  <main class="image-list-wrapper">
+    <div class="image-list">
+      <!-- Card 1 -->
+      <div class="img-card img-card-1">
+        <img src="http://localhost:3845/assets/b3ddfa7cc5a5a1cfdcd8c8e20b204b2e836dce19.png" alt="Holiday Night Market" />
+      </div>
+
+      <!-- Card 2 -->
+      <div class="img-card img-card-2">
+        <img src="http://localhost:3845/assets/364bb4a06603da616004c2957d0f302e24c2acc2.png" alt="Shop Night Market" />
+      </div>
+
+      <!-- Card 3 -->
+      <div class="img-card img-card-3">
+        <img src="http://localhost:3845/assets/364bb4a06603da616004c2957d0f302e24c2acc2.png" alt="Shop Night Market" />
+      </div>
+
+      <!-- Card 4 -->
+      <div class="img-card img-card-4">
+        <img src="http://localhost:3845/assets/364bb4a06603da616004c2957d0f302e24c2acc2.png" alt="Shop Night Market" />
+      </div>
+
+      <!-- Card 5 (empty) -->
+      <div class="img-card"></div>
+    </div>
+  </main>
+
+</body>
+</html>
